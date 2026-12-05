@@ -1,0 +1,30 @@
+# Emby Ecosystem, Metadata Scrapers & 4K Media Players Rule-Provider for Clash / Mihomo
+# Updated: 2026-12-05
+# Note: Covers Emby official services, TMDB/TVDB poster scraping, subtitle APIs, and Infuse/VidHub sync.
+# Tip: Add your private Emby server domain directly in your config's rules section to route via Emby-Media or DIRECT.
+# Source: https://github.com/finalSddd/streaming-proxy-rules
+
+payload:
+  # Emby Official & Auth
+  - DOMAIN-SUFFIX,emby.media
+  - DOMAIN-SUFFIX,mb3admin.com
+  - DOMAIN-SUFFIX,embydata.com
+
+  # Poster / Metadata Scrapers (TMDB, TVDB, Fanart, OMDB, OpenSubtitles)
+  - DOMAIN-SUFFIX,themoviedb.org
+  - DOMAIN-SUFFIX,tmdb.org
+  - DOMAIN,api.themoviedb.org
+  - DOMAIN,image.tmdb.org
+  - DOMAIN-SUFFIX,thetvdb.com
+  - DOMAIN-SUFFIX,fanart.tv
+  - DOMAIN-SUFFIX,omdbapi.com
+  - DOMAIN-SUFFIX,opensubtitles.org
+  - DOMAIN-SUFFIX,opensubtitles.com
+  - DOMAIN-SUFFIX,trakt.tv
+
+  # Popular Media Player Sync & Metadata (Infuse / Firecore)
+  - DOMAIN-SUFFIX,firecore.com
+  - DOMAIN-SUFFIX,infuse.app
+
+  # Generic Emby Subdomain Keyword Match (customize if needed)
+  - DOMAIN-KEYWORD,emby

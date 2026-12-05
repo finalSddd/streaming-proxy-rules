@@ -1,0 +1,64 @@
+# All-in-One Streaming & Emby Rule-Provider (Netflix + Disney+ + YouTube + HBO + Spotify + TikTok + Emby)
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/streaming-proxy-rules
+
+payload:
+  # --- Netflix ---
+  - DOMAIN-SUFFIX,netflix.com
+  - DOMAIN-SUFFIX,netflix.net
+  - DOMAIN-SUFFIX,nflxext.com
+  - DOMAIN-SUFFIX,nflximg.com
+  - DOMAIN-SUFFIX,nflximg.net
+  - DOMAIN-SUFFIX,nflxso.net
+  - DOMAIN-SUFFIX,nflxvideo.net
+  - DOMAIN-SUFFIX,fast.com
+  - DOMAIN-KEYWORD,dualstack.apiproxy-
+  - DOMAIN-KEYWORD,netflixdnstest
+
+  # --- Disney+ / Hulu / Hotstar ---
+  - DOMAIN-SUFFIX,disneyplus.com
+  - DOMAIN-SUFFIX,disney-plus.net
+  - DOMAIN-SUFFIX,disneystreaming.com
+  - DOMAIN-SUFFIX,bamgrid.com
+  - DOMAIN-SUFFIX,dssott.com
+  - DOMAIN-SUFFIX,dssedge.com
+  - DOMAIN,cdn.registerdisney.go.com
+  - DOMAIN-SUFFIX,hulu.com
+  - DOMAIN-SUFFIX,hulustream.com
+  - DOMAIN-SUFFIX,hotstar.com
+
+  # --- YouTube / HBO Max / Spotify / Prime Video / Bahamut / TVB ---
+  - DOMAIN-SUFFIX,youtube.com
+  - DOMAIN-SUFFIX,youtu.be
+  - DOMAIN-SUFFIX,googlevideo.com
+  - DOMAIN-SUFFIX,ytimg.com
+  - DOMAIN-SUFFIX,max.com
+  - DOMAIN-SUFFIX,hbomax.com
+  - DOMAIN-SUFFIX,hbomaxcdn.com
+  - DOMAIN-SUFFIX,spotify.com
+  - DOMAIN-SUFFIX,scdn.co
+  - DOMAIN-SUFFIX,primevideo.com
+  - DOMAIN-SUFFIX,aiv-cdn.net
+  - DOMAIN-SUFFIX,bahamut.com.tw
+  - DOMAIN-SUFFIX,mytvsuper.com
+
+  # --- TikTok ---
+  - DOMAIN-SUFFIX,tiktok.com
+  - DOMAIN-SUFFIX,tiktokv.com
+  - DOMAIN-SUFFIX,tiktokcdn.com
+  - DOMAIN-SUFFIX,tiktokcdn-us.com
+  - DOMAIN-SUFFIX,musical.ly
+  - DOMAIN-SUFFIX,byteoversea.com
+  - DOMAIN-SUFFIX,ibytedtos.com
+  - DOMAIN-SUFFIX,ttlivecdn.com
+
+  # --- Emby & Metadata Scrapers ---
+  - DOMAIN-SUFFIX,emby.media
+  - DOMAIN-SUFFIX,mb3admin.com
+  - DOMAIN-SUFFIX,themoviedb.org
+  - DOMAIN-SUFFIX,tmdb.org
+  - DOMAIN-SUFFIX,thetvdb.com
+  - DOMAIN-SUFFIX,fanart.tv
+  - DOMAIN-SUFFIX,opensubtitles.org
+  - DOMAIN-SUFFIX,trakt.tv
+  - DOMAIN-SUFFIX,firecore.com

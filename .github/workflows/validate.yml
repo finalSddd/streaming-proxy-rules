@@ -1,0 +1,36 @@
+name: Validate Streaming Rule Sets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate Clash YAML and Sing-box JSON rules
+        run: |
+          python3 - << 'EOF'
+          import glob, json, yaml
+
+          valid_prefixes = ("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "PROCESS-NAME,", "IP-CIDR,")
+          for path in sorted(glob.glob("rules/clash/*.yaml")):
+              data = yaml.safe_load(open(path, encoding="utf-8"))
+              assert isinstance(data, dict) and isinstance(data.get("payload"), list), f"Invalid payload in {path}"
+              assert len(data["payload"]) > 0, f"Empty payload in {path}"
+              for item in data["payload"]:
+                  assert isinstance(item, str) and item.startswith(valid_prefixes), f"Invalid rule '{item}' in {path}"
+              print(f"OK {path}: {len(data['payload'])} rules")
+
+          for path in sorted(glob.glob("rules/sing-box/*.json")):
+              data = json.load(open(path, encoding="utf-8"))
+              assert data.get("version") == 2 and isinstance(data.get("rules"), list), f"Invalid sing-box JSON in {path}"
+              print(f"OK {path}: valid sing-box rule-set v2")
+          EOF

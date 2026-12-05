@@ -1,0 +1,41 @@
+# YouTube / HBO Max / Spotify / Prime Video / Bahamut / TVB Classical Rule-Provider
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/streaming-proxy-rules
+
+payload:
+  # YouTube & YouTube Music
+  - DOMAIN-SUFFIX,youtube.com
+  - DOMAIN-SUFFIX,youtu.be
+  - DOMAIN-SUFFIX,googlevideo.com
+  - DOMAIN-SUFFIX,ytimg.com
+  - DOMAIN-SUFFIX,ggpht.com
+  - DOMAIN-SUFFIX,youtubei.googleapis.com
+  - DOMAIN-SUFFIX,yt3.ggpht.com
+  - DOMAIN-KEYWORD,youtube
+
+  # HBO Max / Discovery+
+  - DOMAIN-SUFFIX,max.com
+  - DOMAIN-SUFFIX,hbomax.com
+  - DOMAIN-SUFFIX,hbomaxcdn.com
+  - DOMAIN-SUFFIX,hbo.com
+  - DOMAIN-SUFFIX,hbogo.com
+  - DOMAIN-SUFFIX,discomax.com
+
+  # Spotify
+  - DOMAIN-SUFFIX,spotify.com
+  - DOMAIN-SUFFIX,scdn.co
+  - DOMAIN-SUFFIX,spoti.fi
+  - DOMAIN-SUFFIX,spotifycdn.com
+
+  # Amazon Prime Video & Apple TV+
+  - DOMAIN-SUFFIX,primevideo.com
+  - DOMAIN-SUFFIX,aiv-cdn.net
+  - DOMAIN-SUFFIX,aiv-delivery.net
+  - DOMAIN,tv.apple.com
+  - DOMAIN,hls.itunes.apple.com
+
+  # Bahamut Anime & TVB / myTV SUPER
+  - DOMAIN-SUFFIX,bahamut.com.tw
+  - DOMAIN-SUFFIX,gamer.com.tw
+  - DOMAIN-SUFFIX,mytvsuper.com
+  - DOMAIN-SUFFIX,tvb.com

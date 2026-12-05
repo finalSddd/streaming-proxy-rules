@@ -1,0 +1,57 @@
+# Mihomo / Clash Verge Rev / Mihomo Party 流媒体与 Emby 分流配置片段
+# 特点：奈飞/Disney+ 走高带宽解锁节点，TikTok 独立固定单区节点，Emby 可按服属性选择直连或大带宽代理
+
+proxy-groups:
+  - name: Streaming-4K
+    type: select
+    include-all: true
+    exclude-filter: "(?i)剩余|到期|官网|流量"
+
+  - name: TikTok-Fixed
+    type: select
+    # TikTok 严禁走香港节点或自动测速乱跳地区
+    include-all: true
+    exclude-filter: "(?i)港|HK|Hong|澳|MO|剩余|到期|官网"
+
+  - name: Emby-Media
+    type: select
+    proxies:
+      - DIRECT
+      - Streaming-4K
+    include-all: true
+    exclude-filter: "(?i)剩余|到期|官网"
+
+rule-providers:
+  netflix:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/streaming-proxy-rules/main/rules/clash/netflix.yaml"
+    path: ./ruleset/netflix.yaml
+    interval: 86400
+
+  disney:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/streaming-proxy-rules/main/rules/clash/disney.yaml"
+    path: ./ruleset/disney.yaml
+    interval: 86400
+
+  tiktok:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/streaming-proxy-rules/main/rules/clash/tiktok.yaml"
+    path: ./ruleset/tiktok.yaml
+    interval: 86400
+
+  emby-players:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/streaming-proxy-rules/main/rules/clash/emby-players.yaml"
+    path: ./ruleset/emby-players.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,netflix,Streaming-4K
+  - RULE-SET,disney,Streaming-4K
+  - RULE-SET,tiktok,TikTok-Fixed
+  - RULE-SET,emby-players,Emby-Media
